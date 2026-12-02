@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ePIN Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="school-header">
+    <div class="head-imgs">
+      <img id="schoolLogo" src="assets/org-logo.png" alt="Logo" onerror="this.style.display='none'">
+      <img class="prog-logo" src="assets/party-logo.png" alt="Party logo" onerror="this.style.display='none'">
+      <figure class="principal">
+        <img src="assets/principal.jpg" alt="" onerror="this.parentNode.style.display='none'">
+        <figcaption><b>Dr. Jamilu Isyaku Gwamna</b><span>APC Governorship Candidate, Gombe State</span></figcaption>
+      </figure>
+    </div>
+    <h1 id="schoolName">SSG Digital Network Membership</h1>
+    <p id="adminWho">ePIN Card Administration · authorised staff only</p>
+  </header>
+
+  <main>
+    <!-- LOGIN -->
+    <section id="viewLogin" class="card">
+      <h2>Admin login</h2>
+      <p class="hint">Enter your authorised Gmail address. A 6-digit code will be sent to it.</p>
+      <form id="emailForm" novalidate>
+        <label for="adminEmail">Email address</label>
+        <input id="adminEmail" type="email" autocomplete="email" required>
+        <div class="btn-row"><button id="sendCodeBtn" class="btn" type="submit">Send code</button></div>
+      </form>
+      <form id="codeForm" class="hidden" novalidate>
+        <label for="adminCode">6-digit code</label>
+        <input id="adminCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+        <div class="btn-row">
+          <button id="verifyBtn" class="btn" type="submit">Log in</button>
+          <button id="backBtn" class="btn secondary" type="button">Use another email</button>
+        </div>
+      </form>
+      <div id="loginAlert" class="alert hidden"></div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="viewDash" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div><h2>Card summary</h2></div>
+          <button id="refreshBtn" class="btn small">Refresh</button>
+          <button id="logoutBtn" class="btn small secondary">Log out</button>
+        </div>
+        <div class="stats" id="cardStats"></div>
+        <h2 style="margin-top:16px">Registrations</h2>
+        <div class="stats" id="regStats"></div>
+      </div>
+
+      <!-- POLLING UNITS DASHBOARD (assets/pudash.js) -->
+      <div class="card" id="pdCard">
+        <div class="row-between"><h2>Polling Units dashboard</h2><button class="btn secondary" type="button" id="pdReload">Load / Refresh</button></div>
+        <p class="hint" id="pdStatus">Tap "Load / Refresh" to open all polling units (statewide list, takes a few seconds).</p>
+        <div class="pd-totals" id="pdTotals"></div>
+        <div class="pd-layout">
+          <div class="pd-side">
+            <label for="pdLga">LGA</label>
+            <select id="pdLga"></select>
+            <div class="row-between pd-side-h"><b>Wards</b><button class="btn-link" type="button" id="pdAllWards">Show all wards</button></div>
+            <div class="pd-wards" id="pdWards"></div>
+          </div>
+          <div class="pd-main">
+            <div class="grid2">
+              <div><label for="pdQ">Find a polling unit</label><input id="pdQ" type="search" autocomplete="off" placeholder="Code, name, representative..."></div>
+              <div><label for="pdRep">Representative</label><select id="pdRep"><option value="">All</option><option value="yes">Assigned</option><option value="no">Unassigned</option></select></div>
+              <div><label for="pdStatusF">Status</label><select id="pdStatusF"><option value="">All</option></select></div>
+            </div>
+            <div class="pd-chips" id="pdChips"></div>
+            <div class="row-between"><span class="hint" id="pdCount"></span><label class="pd-all"><input type="checkbox" id="pdTickAll"> Tick all shown</label></div>
+            <div class="table-wrap pd-wrap"><table class="data pd-table" id="pdTable"></table></div>
+            <button class="btn secondary hidden" type="button" id="pdMore">Show more</button>
+          </div>
+        </div>
+        <div class="pd-dock">
+          <span id="pdDock">Nothing ticked.</span>
+          <span class="pd-dock-b"><button class="btn secondary" type="button" id="pdClear">Clear ticks</button><button class="btn" type="button" id="pdPdf">PDF report</button></span>
+        </div>
+      </div>
+
+      <!-- MEMBERSHIP ID CARDS (assets/idcard.js) -->
+      <div class="card" id="icCard">
+        <h2>Membership ID cards</h2>
+        <p class="hint">Plastic card size CR80, portrait (54 &times; 85.6 mm). Each card is 2 PDF pages: front (photo, details, attendance QR) and back (website QR, return note, signature). New members without a card are marked <b>New</b>.</p>
+        <form id="icOneForm" class="ana-filters">
+          <div><label for="icOne">Membership Number</label><input id="icOne" maxlength="15" placeholder="SSG2600041" autocomplete="off"></div>
+          <div><button class="btn" type="submit">Make card PDF</button></div>
+        </form>
+        <div class="ana-filters">
+          <div><label for="icShow">Show</label><select id="icShow"><option value="new">New: no card yet</option><option value="all">All members</option></select></div>
+          <div><label for="icWard">Ward</label><select id="icWard"></select></div>
+          <div><label for="icSearch">Search name or number</label><input id="icSearch" maxlength="40" autocomplete="off"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="icMark" checked> Mark cards as issued (writes today's date in "Card Issued")</label>
+        <div id="icAlert" class="alert hidden"></div>
+        <div class="btn-row"><button id="icBatch" class="btn secondary" type="button">Batch PDF</button><span class="hint" id="icCount"></span></div>
+        <div class="table-wrap pu-list"><table class="data" id="icTable"></table></div>
+        <div id="icPreview"></div>
+      </div>
+
+      <!-- ANALYSIS & REPORTS (assets/analysis.js) -->
+      <div class="card" id="anaCard">
+        <div class="toolbar">
+          <div><h2>Analysis &amp; reports</h2></div>
+          <button id="anaReload" class="btn small secondary" type="button">Reload data</button>
+        </div>
+        <div class="ana-filters">
+          <div id="aLgaBox" class="hidden"><label for="aLga">LGA</label><select id="aLga"></select></div>
+          <div><label for="aWard">Ward</label><select id="aWard"></select></div>
+          <div><label for="aArea" id="aAreaLbl">Occupation</label><select id="aArea"></select></div>
+          <div><label for="aMarital" id="aMaritalLbl">Gender</label><select id="aMarital"></select></div>
+          <div><label for="aStatus">Status</label><select id="aStatus"></select></div>
+          <div><label for="aFrom">From</label><input id="aFrom" type="date"></div>
+          <div><label for="aTo">To</label><input id="aTo" type="date"></div>
+          <div class="ana-reset"><button id="aReset" class="btn small secondary" type="button">Clear filters</button></div>
+        </div>
+        <p class="hint" id="aFilterText"></p>
+        <div id="anaAlert" class="alert hidden"></div>
+        <div class="stats" id="aKpis"></div>
+
+        <div class="ana-grid">
+          <div class="ana-panel"><h3 id="cWardTitle">Members by LGA: members share vs PU share</h3><div id="cWard"></div>
+            <p class="hint">Blue = share of members. Gold = the LGA's (or ward's) share of the polling units (the fair share). Choose an LGA to see its wards.</p></div>
+          <div class="ana-panel"><h3 id="cAreaH">By occupation</h3><div id="cArea"></div></div>
+          <div class="ana-panel"><h3 id="cMaritalH">By gender</h3><div id="cMarital"></div></div>
+          <div class="ana-panel"><h3>By age group</h3><div id="cAge"></div></div>
+          <div class="ana-panel ana-wide"><h3>Registrations per day</h3><div id="cDay"></div></div>
+        </div>
+
+        <h3>LGA / Ward / Polling Unit ratio</h3>
+        <p class="hint">PU share % = ward PUs &divide; all PUs. Coverage % = PUs with at least one member &divide; ward PUs. Gap = members share minus PU share (negative = ward is behind its fair share).</p>
+        <div class="table-wrap"><table class="data" id="tRatio"></table></div>
+
+        <h3>Sharing plan (by LGA, or by ward inside a chosen LGA)</h3>
+        <div class="ana-filters">
+          <div><label for="sItem">Item to share</label><input id="sItem" maxlength="40" value="Membership cards"></div>
+          <div><label for="sQty">Quantity</label><input id="sQty" type="number" min="0" max="1000000" value="445" inputmode="numeric"></div>
+          <div><label for="sBasis">Share by</label><select id="sBasis">
+            <option value="pu">PU ratio (fair share)</option>
+            <option value="reg">Members ratio</option></select></div>
+        </div>
+        <div class="table-wrap"><table class="data" id="tShare"></table></div>
+
+        <h3>Polling Units in a ward</h3>
+        <div class="ana-filters"><div><label for="pWard">Ward</label><select id="pWard"></select></div></div>
+        <div class="table-wrap pu-list"><table class="data" id="tPu"></table></div>
+
+        <h3>Printable reports (PDF)</h3>
+        <div class="btn-row report-btns">
+          <button class="btn" type="button" data-report="summary">Summary report</button>
+          <button class="btn" type="button" data-report="ratio">PU ratio report</button>
+          <button class="btn" type="button" data-report="share">Sharing plan</button>
+          <button class="btn" type="button" data-report="pu">Polling Units report (ward)</button>
+          <button class="btn" type="button" data-report="list">Members list (filtered)</button>
+        </div>
+        <p class="hint">Each report follows the filters above. It opens as a preview; tap "Print / Save as PDF" and choose "Save as PDF".</p>
+      </div>
+
+      <div class="card">
+        <h2>Find a card</h2>
+        <form id="findForm" class="toolbar" novalidate>
+          <div><label for="findDsn">DSN</label><input id="findDsn" inputmode="numeric" maxlength="12"></div>
+          <button class="btn small" type="submit">Search</button>
+        </form>
+        <div id="findAlert" class="alert hidden"></div>
+        <div id="findResult"></div>
+      </div>
+
+      <div class="card">
+        <h2>Card list</h2>
+        <div class="toolbar">
+          <div><label for="fStatus">Status</label>
+            <select id="fStatus"><option value="">All</option><option>Unused</option><option>Used</option><option>Blocked</option></select></div>
+          <div><label for="fBatch">Batch</label><select id="fBatch"><option value="">All</option></select></div>
+          <button id="listBtn" class="btn small">Show</button>
+        </div>
+        <div class="table-wrap" style="margin-top:10px"><table class="data" id="cardTable"></table></div>
+        <div class="btn-row">
+          <button id="prevBtn" class="btn small secondary">Previous</button>
+          <span id="pageInfo" style="align-self:center"></span>
+          <button id="nextBtn" class="btn small secondary">Next</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Latest registrations</h2>
+        <div class="table-wrap"><table class="data" id="recentTable"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Members by ward</h2>
+        <div class="table-wrap"><table class="data" id="wardTable"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Members by occupation</h2>
+        <div class="table-wrap"><table class="data" id="areaTable"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Recent failed card attempts</h2>
+        <p class="hint">Many failures on one DSN may mean someone is guessing PINs: consider blocking that card. USED_ATTEMPT = someone tried a used card. DUPLICATE_ID = a NIN/PVC already a member tried again.</p>
+        <div class="table-wrap"><table class="data" id="failTable"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><img id="footerLogo" alt="" class="footer-logo"><div id="footerText"></div></footer>
+
+  <script src="config.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/admin.js"></script>
+  <script src="assets/analysis.js"></script>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/idcard.js"></script>
+  <script src="assets/pudash.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration Portal</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="school-header">
+    <div class="head-imgs">
+      <img id="schoolLogo" class="hidden" alt="Logo">
+      <img id="progLogo" class="hidden prog-logo" alt="Party logo">
+      <figure id="principalBox" class="principal hidden">
+        <img id="principalPhoto" alt="">
+        <figcaption><b id="principalName"></b><span id="principalTitle"></span></figcaption>
+      </figure>
+    </div>
+    <h1 id="schoolName">Registration Portal</h1>
+    <p id="schoolAddress"></p>
+    <span id="sessionPill" class="session-pill hidden"></span>
+  </header>
+
+  <main>
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <!-- VIEW 1: CARD CHECK -->
+    <section id="viewCard" class="card">
+      <h2>Enter your ePIN card</h2>
+      <p class="hint">Scratch your card and type the DSN (serial number) and the PIN exactly as printed.</p>
+      <form id="cardForm" autocomplete="off" novalidate>
+        <div class="grid">
+          <div>
+            <label for="dsn">DSN (Serial No.) <span class="req">*</span></label>
+            <input id="dsn" inputmode="numeric" maxlength="12"  required>
+          </div>
+          <div>
+            <label for="pin">PIN <span class="req">*</span></label>
+            <input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="Card PIN" required>
+          </div>
+        </div>
+        <div id="cardAlert" class="alert hidden"></div>
+        <div class="btn-row"><button id="cardBtn" class="btn block" type="submit">Continue</button></div>
+      </form>
+    </section>
+
+    <!-- VIEW 2: REGISTRATION FORM -->
+    <section id="viewForm" class="card hidden">
+      <div class="timer" id="timer"></div>
+      <h2>Membership Registration Form</h2>
+      <p class="hint">Card <b id="formDsn"></b> accepted. Fill the form carefully; the card can be used <b>once only</b>.</p>
+      <form id="regForm" novalidate>
+        <div class="grid">
+          <div class="full">
+            <label for="fullName">Full name <span class="req">*</span></label>
+            <input id="fullName" maxlength="80" required>
+          </div>
+          <div>
+            <label for="popular">Popular name (optional)</label>
+            <input id="popular" maxlength="40">
+          </div>
+          <div>
+            <label for="gender">Gender <span class="req">*</span></label>
+            <select id="gender" required></select>
+          </div>
+          <div>
+            <label for="dob">Date of birth <span class="req">*</span></label>
+            <input id="dob" type="date" required>
+          </div>
+          <div>
+            <label for="occupation">Occupation <span class="req">*</span></label>
+            <select id="occupation" required></select>
+          </div>
+          <div>
+            <label for="gsm">Phone number (GSM) <span class="req">*</span></label>
+            <input id="gsm" inputmode="tel" maxlength="14" placeholder="08031234567" required>
+          </div>
+          <div>
+            <label for="email">Email address (optional)</label>
+            <input id="email" type="email" maxlength="100">
+          </div>
+          <div class="full">
+            <label for="address">Home address <span class="req">*</span></label>
+            <textarea id="address" maxlength="200" required></textarea>
+          </div>
+          <div id="lgaBox" class="hidden">
+            <label for="lga">Local Government Area (LGA) <span class="req">*</span></label>
+            <select id="lga"></select>
+          </div>
+          <div>
+            <label for="ward">Ward<span id="lgaWrap"> (<span id="lgaName"></span> LGA)</span> <span class="req">*</span></label>
+            <select id="ward" required></select>
+          </div>
+          <div>
+            <label for="puCode">Polling Unit <span class="req">*</span></label>
+            <select id="puCode" required><option value="">Choose ward first</option></select>
+          </div>
+          <div>
+            <label for="box">Box number (optional)</label>
+            <input id="box" inputmode="numeric" maxlength="2">
+            <small class="hint">The voting box at your polling unit, if you know it.</small>
+          </div>
+          <div>
+            <label for="idType">ID type <span class="req">*</span></label>
+            <select id="idType" required></select>
+          </div>
+          <div class="full">
+            <label for="idNumber">ID number <span class="req">*</span></label>
+            <input id="idNumber" maxlength="23" autocomplete="off" required>
+            <small class="hint" id="idHint">Choose ID type first.</small>
+          </div>
+          <div class="full">
+            <label for="photo">Passport photo (JPG or PNG) <span class="req">*</span></label>
+            <div class="photo-row">
+              <img id="photoPreview" class="photo-preview" alt="">
+              <input id="photo" type="file" accept="image/jpeg,image/png" required>
+            </div>
+          </div>
+        </div>
+        <div id="formAlert" class="alert hidden"></div>
+        <div class="btn-row">
+          <button id="submitBtn" class="btn" type="submit">Submit Registration</button>
+          <button id="cancelBtn" class="btn secondary" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- VIEW 3: SLIP (shown ONCE, right after a successful registration) -->
+    <section id="viewSlip" class="card hidden">
+      <div id="slipAlert" class="alert no-print"></div>
+      <div id="slipBox"></div>
+      <div class="btn-row">
+        <button id="printBtn" class="btn" type="button">Print / Save as PDF</button>
+        <button id="waSlipBtn" class="btn whatsapp" type="button">Send slip to my WhatsApp</button>
+        <a id="waBtn" class="btn secondary hidden" target="_blank" rel="noopener">Message the office on WhatsApp</a>
+        <button id="againBtn" class="btn secondary" type="button">Finish</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><img id="footerLogo" alt="" class="footer-logo"><div id="footerText"></div></footer>
+
+  <script src="config.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
