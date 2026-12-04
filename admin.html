@@ -55,6 +55,37 @@
         <div class="stats" id="regStats"></div>
       </div>
 
+      <!-- PRINT ePIN CARDS (assets/pincards.js) -->
+      <div class="card" id="pcCard">
+        <h2>Print ePIN cards</h2>
+        <p class="hint">Type how many cards you want now. You get a PDF with the next cards that have never been printed (5 cards per A4 page). They are marked as printed, so the same card never comes out twice.</p>
+        <div class="pd-totals" id="pcStock"></div>
+        <p class="hint" id="pcNext"></p>
+        <div class="alert hidden" id="pcAlert" role="status"></div>
+        <div class="grid2">
+          <div><label for="pcCount">How many cards?</label><input id="pcCount" type="number" min="1" max="500" step="5" inputmode="numeric" placeholder="e.g. 100"></div>
+          <div><label for="pcNote">Given to / note (optional)</label><input id="pcNote" type="text" maxlength="80" placeholder="e.g. Akko coordinator"></div>
+        </div>
+        <div class="pc-quick">
+          <button class="chip" type="button" data-pc="50">50 (10 pages)</button>
+          <button class="chip" type="button" data-pc="100">100 (20 pages)</button>
+          <button class="chip" type="button" data-pc="250">250 (50 pages)</button>
+          <button class="chip" type="button" data-pc="500">500 (100 pages)</button>
+        </div>
+        <button class="btn" type="button" id="pcGo">Make print PDF</button>
+        <details class="pc-re">
+          <summary>Reprint a spoiled page (by DSN range)</summary>
+          <p class="hint">Only cards that are still Unused are reprinted. Destroy the spoiled copies first.</p>
+          <div class="grid2">
+            <div><label for="pcFrom">From DSN</label><input id="pcFrom" type="text" inputmode="numeric" maxlength="8"></div>
+            <div><label for="pcTo">To DSN</label><input id="pcTo" type="text" inputmode="numeric" maxlength="8"></div>
+          </div>
+          <button class="btn secondary" type="button" id="pcReprint">Reprint these cards</button>
+        </details>
+        <h3>Print record (last 15)</h3>
+        <div class="table-wrap"><table class="data" id="pcHistory"></table></div>
+      </div>
+
       <!-- POLLING UNITS DASHBOARD (assets/pudash.js) -->
       <div class="card" id="pdCard">
         <div class="row-between"><h2>Polling Units dashboard</h2><button class="btn secondary" type="button" id="pdReload">Load / Refresh</button></div>
@@ -222,5 +253,6 @@
   <script src="assets/vendor/jspdf.umd.min.js"></script>
   <script src="assets/idcard.js"></script>
   <script src="assets/pudash.js"></script>
+  <script src="assets/pincards.js"></script>
 </body>
 </html>

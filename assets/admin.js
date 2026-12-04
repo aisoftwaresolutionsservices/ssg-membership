@@ -131,6 +131,7 @@
       d.recentFailures.map(function (x) { return [x.time, x.dsn, x.result]; }));
     if (window.Analysis) window.Analysis.load();
     if (window.IdCards) window.IdCards.load();
+    if (window.PinCards) window.PinCards.load();
   }
 
   $('refreshBtn').addEventListener('click', function () { loadDashboard().catch(function () {}); });

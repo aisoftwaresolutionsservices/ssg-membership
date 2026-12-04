@@ -365,3 +365,8 @@ table.data tr.new-card td { background: #FFF8E6; }
 .pd-ward { width: 100%; box-sizing: border-box; }
 .pd-main select, .pd-main input[type=search], .pd-side select { width: 100%; box-sizing: border-box; }
 @media (max-width: 600px) { .pd-table td, .pd-table th { padding: 6px 5px; font-size: .78rem; } .pd-totals b { font-size: 1.1rem; } }
+
+/* ---------- Print ePIN cards (admin) ---------- */
+.pc-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.pc-re { margin: 14px 0; border: 1px solid #d9e1ee; border-radius: 8px; padding: 8px 12px; }
+.pc-re summary { cursor: pointer; font-weight: 600; color: #0B2F6B; }
