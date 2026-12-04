@@ -10,7 +10,7 @@ window.APP_CONFIG = {
   DEMO_MODE: false,
 
   // Paste the server link (ends with /exec) after deploying the server.
-  API_URL: 'PASTE_YOUR_SERVER_EXEC_URL_HERE',
+  API_URL: 'https://script.google.com/macros/s/AKfycbx5uNFsxWlzhy2MNUQJ55g1GeoCJvFUgsvjBGOEYoRpFE1LtqizyyObsVg8yrg912DGgg/exec',
 
   // SSG / APC colours: blue, gold, green
   THEME: {
