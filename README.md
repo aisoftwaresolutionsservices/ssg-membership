@@ -1,4 +1,4 @@
-# SSG Digital Network Membership Registration Portal (ePIN)
+# Sardauna Support Group (SSG Digital Network) Membership Registration Portal (ePIN)
 
 Front end of the ePIN card membership registration portal by AHLIY IMAM SOFTWARE SOLUTIONS (A.I. Software Solutions).
 
