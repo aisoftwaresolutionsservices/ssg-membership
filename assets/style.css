@@ -370,3 +370,11 @@ table.data tr.new-card td { background: #FFF8E6; }
 .pc-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
 .pc-re { margin: 14px 0; border: 1px solid #d9e1ee; border-radius: 8px; padding: 8px 12px; }
 .pc-re summary { cursor: pointer; font-weight: 600; color: #0B2F6B; }
+
+/* Members list (wide report): keep codes and numbers on one line so each member fits one row */
+.report.wide .rep-table:not(.pd-rep) { font-size: .74rem; }
+.report.wide .rep-table:not(.pd-rep) td, .report.wide .rep-table:not(.pd-rep) th { padding: 3px 4px; }
+.report.wide .rep-table:not(.pd-rep) td:nth-child(-n+3),
+.report.wide .rep-table:not(.pd-rep) td:nth-child(n+6) { white-space: nowrap; }
+.report.wide .rep-table:not(.pd-rep) td:last-child { min-width: 22mm; }
+@media print { .report.wide .rep-table:not(.pd-rep) { font-size: 7.5pt; } }

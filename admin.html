@@ -6,6 +6,7 @@
   <title>ePIN Admin</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/sitroom.css">
 </head>
 <body>
   <header class="school-header">
@@ -84,6 +85,24 @@
         </details>
         <h3>Print record (last 15)</h3>
         <div class="table-wrap"><table class="data" id="pcHistory"></table></div>
+      </div>
+
+      <!-- SITUATION ROOM (assets/sitroom.js) -->
+      <div class="card" id="srCard">
+        <div class="row-between"><h2>Situation Room</h2><button class="btn secondary" type="button" id="srLoad">Load / Refresh</button></div>
+        <p class="hint" id="srStatus">Election-day results from PU representatives. Tap "Load / Refresh".</p>
+        <label class="check"><input type="checkbox" id="srAuto"> Refresh automatically every minute</label>
+        <div id="srBody" class="hidden">
+          <h3 class="sr-head" id="srHead"></h3>
+          <div class="sr-kpis" id="srKpis"></div>
+          <div class="sr-two">
+            <div><h3>Party standings</h3><p class="hint">Other parties count only where they were in a PU's top three; our party is counted in every PU.</p><div id="srParties"></div></div>
+            <div><h3>Results received per 30 minutes</h3><div class="sr-tl" id="srTl"></div><div class="row-between hint"><span>14:00</span><span>17:00</span><span>20:30</span></div></div>
+          </div>
+          <div class="sr-tabs" id="srTabs"><button type="button" data-t="area" class="on">By LGA, ward, PU</button><button type="button" data-t="miss">Not reported</button><button type="button" data-t="flags">Flags</button><button type="button" data-t="audit">Corrections log</button></div>
+          <div id="srTab"></div>
+          <div class="btn-row"><button class="btn" type="button" id="srPdf">PDF report</button></div>
+        </div>
       </div>
 
       <!-- POLLING UNITS DASHBOARD (assets/pudash.js) -->
@@ -254,5 +273,6 @@
   <script src="assets/idcard.js"></script>
   <script src="assets/pudash.js"></script>
   <script src="assets/pincards.js"></script>
+  <script src="assets/sitroom.js"></script>
 </body>
 </html>

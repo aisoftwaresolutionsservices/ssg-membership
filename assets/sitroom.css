@@ -1,0 +1,37 @@
+/* Situation Room (rep page + admin section) — AHLIY IMAM SOFTWARE SOLUTIONS (A.I. Software Solutions) */
+.modal-box p { white-space: pre-line; }
+.sr-pu { background: #eef3fb; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; font-size: .95rem; }
+.sr-sec { font-size: .78rem; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; margin: 18px 0 4px; }
+.sr-prev { width: 100%; max-height: 240px; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; margin-top: 8px; background: #fff; }
+.sr-receipt { text-align: center; padding: 6px 0 10px; }
+.sr-no { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); margin: 6px 0; }
+.sr-ok { color: #138A36; font-weight: 700; } .sr-warn { color: #9a6700; font-weight: 700; }
+
+/* Admin section */
+#srCard .sr-head { font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.15; margin: 4px 0; color: var(--primary-dark); }
+.sr-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+.sr-kpis div { background: #fff; padding: 10px 12px; } .sr-kpis b { display: block; font-size: 1.35rem; } .sr-kpis span { font-size: .8rem; color: var(--muted); }
+.sr-two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 760px) { .sr-two { grid-template-columns: minmax(0, 1fr); } }
+.sr-prow { display: grid; grid-template-columns: 50px minmax(0, 1fr) 86px; gap: 8px; align-items: center; margin: 7px 0; font-size: .9rem; }
+.sr-prow i { display: block; height: 18px; background: #9aa6b8; border-radius: 0 4px 4px 0; } .sr-prow.us i { background: #138A36; }
+.sr-prow span:last-child { text-align: right; }
+.sr-tl { display: flex; align-items: flex-end; gap: 3px; height: 120px; border-bottom: 1px solid var(--border); }
+.sr-tl div { flex: 1; background: var(--primary); border-radius: 3px 3px 0 0; min-height: 2px; }
+.sr-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin-top: 16px; overflow-x: auto; }
+.sr-tabs button { flex: none; min-height: 42px; border: 0; background: none; padding: 0 12px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; }
+.sr-tabs button.on { color: var(--text); border-color: var(--accent); }
+.sr-crumb button { border: 0; background: none; color: var(--primary); font-weight: 700; cursor: pointer; padding: 6px 4px; }
+#srCard tr.click { cursor: pointer; } #srCard tr.click:hover td { background: #eef3fb; }
+.sr-flag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: #fde8e6; color: #b42318; margin: 1px 3px 1px 0; }
+.sr-flag.i { background: #eef3fb; color: var(--primary); }
+.sr-mini { display: inline-block; width: 60px; height: 7px; background: #eef3fb; border-radius: 4px; vertical-align: middle; margin-right: 5px; } .sr-mini i { display: block; height: 100%; background: #138A36; border-radius: 4px; }
+.sr-rep { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border: 2px solid var(--accent); border-radius: 12px; padding: 10px; background: #eef3fb; margin: 10px 0; }
+.sr-av { width: 72px; height: 88px; border-radius: 10px; object-fit: cover; object-position: center 25%; background: var(--primary-dark); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; flex: none; }
+.sr-rep .gsm { font-size: 1.3rem; font-weight: 800; letter-spacing: .4px; }
+.sr-rep .btn-row { margin: 0 0 0 auto; }
+.sr-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin: 10px 0; }
+.sr-dl div { background: #eef3fb; border-radius: 8px; padding: 6px 9px; } .sr-dl b { display: block; font-size: 1.15rem; } .sr-dl span { font-size: .75rem; color: var(--muted); }
+.sr-sheet { width: 100%; border: 1px solid var(--border); border-radius: 8px; }
+.sr-modal .modal-box { max-width: 720px; max-height: 92vh; overflow: auto; }
+#fRes input[readonly] { background: #eef3fb; color: #138A36; font-weight: 800; }

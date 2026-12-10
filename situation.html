@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSG Situation Room · PU Result</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/sitroom.css">
+</head>
+<body>
+  <header class="school-header">
+    <div class="head-imgs">
+      <img src="assets/org-logo.png" alt="SSG logo" onerror="this.style.display='none'">
+      <img class="prog-logo" src="assets/party-logo.png" alt="Party logo" onerror="this.style.display='none'">
+    </div>
+    <h1>Situation Room</h1>
+    <p id="srTitle">Polling unit result upload · authorised PU representatives only</p>
+    <span id="srMode" class="session-pill hidden"></span>
+  </header>
+
+  <main>
+    <div id="srQueue" class="alert warn hidden"></div>
+
+    <!-- 1. LOGIN -->
+    <section id="vLogin" class="card">
+      <h2>Representative login</h2>
+      <p class="hint">Use the same membership ePIN card you registered with. It opens only the polling unit where your Membership No. is listed as representative.</p>
+      <form id="fLogin" autocomplete="off" novalidate>
+        <div class="grid">
+          <div><label for="dsn">Card DSN</label><input id="dsn" inputmode="numeric" maxlength="12"></div>
+          <div><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="12"></div>
+        </div>
+        <div id="lAlert" class="alert hidden"></div>
+        <div class="btn-row"><button id="lBtn" class="btn" type="submit">Log in</button></div>
+      </form>
+    </section>
+
+    <!-- 2. RESULT FORM -->
+    <section id="vForm" class="card hidden">
+      <div class="sr-pu" id="puBox"></div>
+      <form id="fRes" autocomplete="off" novalidate>
+        <h3 class="sr-sec">From the EC8A result sheet</h3>
+        <div class="grid">
+          <div><label for="acc">Accredited voters (BVAS)</label><input id="acc" inputmode="numeric" maxlength="6"></div>
+          <div><label for="cast">Total votes cast</label><input id="cast" inputmode="numeric" maxlength="6"></div>
+          <div><label for="rej">Rejected votes</label><input id="rej" inputmode="numeric" maxlength="6"></div>
+        </div>
+        <h3 class="sr-sec">Top three parties</h3>
+        <div id="pRows"></div>
+        <label for="our">Our votes (<span class="ourp">APC</span>)</label><input id="our" inputmode="numeric" maxlength="6">
+        <p class="hint" id="ourHint"></p>
+        <h3 class="sr-sec">Evidence</h3>
+        <label for="photo">Photo of the signed result sheet</label>
+        <input id="photo" type="file" accept="image/*" capture="environment">
+        <img id="photoPrev" class="sr-prev hidden" alt="Result sheet photo">
+        <label>Location</label>
+        <button type="button" class="btn secondary" id="gpsBtn">Capture my location</button>
+        <p class="hint" id="gpsTxt">Not captured yet.</p>
+        <div id="fAlert" class="alert hidden"></div>
+        <div class="btn-row">
+          <button id="sBtn" class="btn" type="submit">Review and submit</button>
+          <button id="outBtn" class="btn secondary" type="button">Log out</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. RECEIPT -->
+    <section id="vDone" class="card hidden"></section>
+  </main>
+
+  <footer><img id="footerLogo" alt="" class="footer-logo"><div id="footerText"></div></footer>
+
+  <script src="config.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/situation.js"></script>
+</body>
+</html>
