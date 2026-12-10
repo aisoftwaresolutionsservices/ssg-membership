@@ -14,6 +14,9 @@
  *   srAdminPhoto   one result-sheet photo (photos stay private in Drive)
  *   srAdminConfirm any admin marks "confirmed by phone"
  *   srAdminCorrect Super Admin corrects figures (reason required, logged)
+ *
+ * doPost hook (one line, right after "const body = JSON.parse(raw);"):
+ *   if (/^sr[A-Z]/.test(String(body.action || ''))) return srHandle_(String(body.action), body.payload || {});
  * ===================================================================== */
 
 const SR = {
@@ -44,22 +47,19 @@ function srHandle_(action, payload) {
 }
 
 /* ---------- 2. Small helpers ---------- */
-function srSettings_() {
-  const v = SpreadsheetApp.getActive().getSheetByName(SR.SETTINGS).getDataRange().getValues();
-  const o = {};
-  v.slice(1).forEach(function (r) { if (r[0]) o[String(r[0]).trim()] = r[1]; });
-  return o;
-}
+/* This file lives in the standalone "SSG Membership API" project, so it reaches the
+ * SSG Gombe sheet through the project's own ss_() and getSettings_() helpers. */
+function srSettings_() { return getSettings_(); }
 function srMode_(cfg) { return String(cfg.SR_ElectionMode || 'Live').trim().toLowerCase() === 'drill' ? 'Drill' : 'Live'; }
 function srOur_(cfg) { return String(cfg.SR_OurParty || 'APC').trim().toUpperCase(); }
 function srDigits_(x) { return String(x == null ? '' : x).replace(/\D/g, '').replace(/^0+/, ''); }
 /** Text typed by people must never start a formula in the sheet ("=", "+", "-", "@"). */
 function srSafe_(s) { s = String(s == null ? '' : s); return /^[=+\-@]/.test(s) ? "'" + s : s; }
-function srNow_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss'); }
+function srNow_() { return Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm:ss'); }
 
 /** Reads a tab by its header names. find() returns a row index (0-based in rows) or -1. */
 function srTable_(name) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(name);
+  const sh = ss_().getSheetByName(name);
   if (!sh) throw new Error('Missing tab: ' + name);
   const v = sh.getDataRange().getValues();
   const head = v[0].map(function (h) { return String(h).trim(); });
@@ -98,8 +98,7 @@ function srSession_(token) {
 /** ADAPTER: returns the logged-in admin's email, using the portal's existing admin session check.
  *  At go-live Claude reads Admin code and puts the portal's own function name here. */
 function srAdminEmail_(token) {
-  if (typeof requireAdmin_ === 'function') { const a = requireAdmin_(token); return String((a && a.email) || a); }
-  throw new Error('ADMIN_SESSION_EXPIRED');
+  return String(requireAdmin_(token));   // the portal's own check: throws ADMIN_SESSION_EXPIRED
 }
 function srIsSuper_(email, cfg) {
   const list = String(cfg.SR_SuperAdmins || cfg.PinAdminEmails || '').toLowerCase().split(/[,\s]+/).filter(String);
@@ -215,7 +214,7 @@ function srSubmit_(p) {
 }
 
 function srResultsSheet_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   let sh = ss.getSheetByName(SR.RESULTS);
   if (!sh) { sh = ss.insertSheet(SR.RESULTS); sh.appendRow(SR.RES_HEAD); sh.setFrozenRows(1); sh.getRange('C:C').setNumberFormat('@'); }
   return sh;
@@ -256,7 +255,7 @@ function srAdminData_(p) {
   });
   const sh = srResultsSheet_(), v = sh.getDataRange().getValues(), head = v[0];
   const res = v.slice(1).filter(function (r) { return r[head.indexOf('Mode')] === mode; }).map(function (r) { return srRowPub_(head, r); });
-  const lg = SpreadsheetApp.getActive().getSheetByName(SR.LOG);
+  const lg = ss_().getSheetByName(SR.LOG);
   const log = lg ? lg.getDataRange().getValues().slice(1).reverse().slice(0, 200).map(function (r) {
     return { t: String(r[0]), by: r[1], c: r[2], ch: r[5], why: r[6] };
   }) : [];
@@ -276,7 +275,7 @@ function srAdminPhoto_(p) {
 }
 
 function srLog_(email, code, mode, action, change, reason) {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   let sh = ss.getSheetByName(SR.LOG);
   if (!sh) { sh = ss.insertSheet(SR.LOG); sh.appendRow(SR.LOG_HEAD); sh.setFrozenRows(1); }
   sh.appendRow([srNow_(), email, code, mode, action, srSafe_(change), srSafe_(reason)]);
